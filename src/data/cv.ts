@@ -16,7 +16,7 @@
 
 export const cv = {
   pdf: '/cv_diGiovanni.pdf',
-  pdfDate: 'October 2026',
+  pdfDate: 'December 2026',
 
   current: [
     { years: '2025–', role: 'Economic Research Advisor', org: "International Studies, Research & Statistics Group, Federal Reserve Bank of New York" },
