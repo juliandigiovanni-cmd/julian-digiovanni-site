@@ -25,8 +25,9 @@ const withPaper = await Promise.all(
   }),
 );
 
-// Staff reports that won't go to a journal. They live in the papers collection,
-// so they keep their abstract and the cross-links from the pieces above.
+// Staff reports that won't go to a journal. Listed first, since there are few of
+// them. They live in the papers collection, so they keep their abstract and the
+// cross-links from the posts.
 const reports = (await getCollection('papers', (p) => p.data.section === 'staff-report')).sort(
   (a, b) => (b.data.year ?? 9999) - (a.data.year ?? 9999),
 );
@@ -59,16 +60,16 @@ const fmt = (d: Date) => ({
   </p>
 
   <nav class="section-nav" aria-label="Sections">
-    {outlets.map((o) => (
-      <a href={`#${o.key}`}>
-        {o.label} <span class="section-nav__n">{withPaper.filter((w) => w.post.data.outlet === o.key).length}</span>
-      </a>
-    ))}
     {reports.length > 0 && (
       <a href="#staff-report">
         {sectionLabel['staff-report']} <span class="section-nav__n">{reports.length}</span>
       </a>
     )}
+    {outlets.map((o) => (
+      <a href={`#${o.key}`}>
+        {o.label} <span class="section-nav__n">{withPaper.filter((w) => w.post.data.outlet === o.key).length}</span>
+      </a>
+    ))}
   </nav>
 
   <div class="filter" data-filter-bar>
@@ -84,6 +85,18 @@ const fmt = (d: Date) => ({
   </div>
 
   <p class="filter-empty" hidden data-filter-empty>No pieces match that topic.</p>
+
+  {reports.length > 0 && (
+    <section class="section" id="staff-report" data-group>
+      <header class="section-head">
+        <h2>{sectionLabel['staff-report']}</h2>
+        <span class="section-count" data-count-for="staff-report">{reports.length}</span>
+      </header>
+      <ul class="pub-list">
+        {reports.map((r) => <PaperEntry paper={r} />)}
+      </ul>
+    </section>
+  )}
 
   {outlets.map((o) => {
     const items = withPaper.filter(({ post }) => post.data.outlet === o.key);
@@ -129,18 +142,6 @@ const fmt = (d: Date) => ({
       </section>
     );
   })}
-
-  {reports.length > 0 && (
-    <section class="section" id="staff-report" data-group>
-      <header class="section-head">
-        <h2>{sectionLabel['staff-report']}</h2>
-        <span class="section-count" data-count-for="staff-report">{reports.length}</span>
-      </header>
-      <ul class="pub-list">
-        {reports.map((r) => <PaperEntry paper={r} />)}
-      </ul>
-    </section>
-  )}
 </Base>
 
 <script>
