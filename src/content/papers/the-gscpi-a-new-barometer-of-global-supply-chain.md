@@ -4,7 +4,7 @@ coauthors:
   - "Gianluca Benigno"
   - "Jan J. J. Groen"
   - "Adam I. Noble"
-section: "working-paper"
+section: "staff-report"
 status: "working-paper"
 year: 2022
 citation: "FRBNY Staff Report No. 1017."

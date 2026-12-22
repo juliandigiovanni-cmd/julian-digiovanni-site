@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import PaperEntry from '../components/PaperEntry.astro';
 import { sectionLabel, topicLabel } from '../data/site';
 
-const papers = await getCollection('papers');
+// Staff reports that won't go to a journal are listed on Policy Writing instead.
+const papers = await getCollection('papers', (p) => p.data.section !== 'staff-report');
 
 // Working papers lead. This is the convention in the field -- Levchenko and Hale
 // both do it, and Julian's own WordPress site did too.

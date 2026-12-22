@@ -2,7 +2,8 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Link from '../components/Link.astro';
-import { topicLabel } from '../data/site';
+import PaperEntry from '../components/PaperEntry.astro';
+import { sectionLabel, topicLabel } from '../data/site';
 
 const posts = (await getCollection('writing')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -24,6 +25,12 @@ const withPaper = await Promise.all(
   }),
 );
 
+// Staff reports that won't go to a journal. They live in the papers collection,
+// so they keep their abstract and the cross-links from the pieces above.
+const reports = (await getCollection('papers', (p) => p.data.section === 'staff-report')).sort(
+  (a, b) => (b.data.year ?? 9999) - (a.data.year ?? 9999),
+);
+
 const outlets = [
   { key: 'liberty-street', label: 'Liberty Street Economics', note: 'Federal Reserve Bank of New York' },
   { key: 'voxeu', label: 'VoxEU', note: 'CEPR' },
@@ -31,6 +38,7 @@ const outlets = [
 
 const counts = new Map<string, number>();
 for (const w of withPaper) for (const t of w.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
+for (const r of reports) for (const t of r.data.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
 const topics = Object.keys(topicLabel).filter((t) => counts.has(t));
 
 const fmt = (d: Date) => ({
@@ -46,8 +54,8 @@ const fmt = (d: Date) => ({
   <h1 class="page-title">Policy Writing</h1>
 
   <p class="prose" style="color: var(--ink-muted); margin-bottom: var(--space-md)">
-    Short, non-technical pieces. Where one explains a specific paper, the paper is linked
-    underneath it.
+    Short, non-technical pieces, and a staff report. Where a piece explains a specific paper,
+    the paper is linked underneath it.
   </p>
 
   <nav class="section-nav" aria-label="Sections">
@@ -56,6 +64,11 @@ const fmt = (d: Date) => ({
         {o.label} <span class="section-nav__n">{withPaper.filter((w) => w.post.data.outlet === o.key).length}</span>
       </a>
     ))}
+    {reports.length > 0 && (
+      <a href="#staff-report">
+        {sectionLabel['staff-report']} <span class="section-nav__n">{reports.length}</span>
+      </a>
+    )}
   </nav>
 
   <div class="filter" data-filter-bar>
@@ -99,7 +112,7 @@ const fmt = (d: Date) => ({
                   <p class="pub__meta">{o.note}</p>
                   {paper && (
                     <p class="pub__actions">
-                      <a href={`/research/#${paper.id}`}>Paper: {paper.data.title} →</a>
+                      <a href={`${paper.data.section === 'staff-report' ? '' : '/research/'}#${paper.id}`}>Paper: {paper.data.title} →</a>
                     </p>
                   )}
                   {press.length > 0 && (
@@ -116,6 +129,18 @@ const fmt = (d: Date) => ({
       </section>
     );
   })}
+
+  {reports.length > 0 && (
+    <section class="section" id="staff-report" data-group>
+      <header class="section-head">
+        <h2>{sectionLabel['staff-report']}</h2>
+        <span class="section-count" data-count-for="staff-report">{reports.length}</span>
+      </header>
+      <ul class="pub-list">
+        {reports.map((r) => <PaperEntry paper={r} />)}
+      </ul>
+    </section>
+  )}
 </Base>
 
 <script>

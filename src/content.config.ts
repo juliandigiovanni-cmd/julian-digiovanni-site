@@ -21,7 +21,8 @@ const papers = defineCollection({
   schema: z.object({
     title: z.string(),
     coauthors: z.array(z.string()).default([]),
-    section: z.enum(['working-paper', 'peer-reviewed', 'other-research']),
+    // 'staff-report' entries render on the Policy Writing page, not Research.
+    section: z.enum(['working-paper', 'peer-reviewed', 'other-research', 'staff-report']),
     status: z.enum([
       'working-paper',
       'r-and-r',

@@ -104,12 +104,15 @@ The `.tex` and the live research page agree on 33 entries after three fixes:
 
 - GSCPI paper — listed as a working paper on the live site; in the `.tex` it sits
   under "Policy and Popular Writing". Added as a working paper to match the site.
+  **Moved 2026-12-22** to a Staff Reports section on Policy Writing, since it will
+  never be published in a journal. This now matches the `.tex`.
 - *Following Germany's Lead* — title, see above.
 - *Buy Big or Buy Small* — `.tex` says "Conditionally accepted, AER, December
   2025"; the live site says "Forthcoming, AER". Same status, different wording.
   Using the CV's.
 
-Counts now match the live site exactly: 7 working, 20 peer-reviewed, 6 other.
+Counts matched the old live site exactly: 7 working, 20 peer-reviewed, 6 other. Since the
+GSCPI move, Research shows 6 working papers.
 
 ## The CV page
 

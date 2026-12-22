@@ -39,6 +39,7 @@ export const sectionLabel: Record<string, string> = {
   'working-paper': 'Working Papers',
   'peer-reviewed': 'Peer-Reviewed Publications',
   'other-research': 'Other Research Publications',
+  'staff-report': 'Staff Reports',
 };
 
 /** Display labels for topic tags. Order here is the order of the filter bar. */

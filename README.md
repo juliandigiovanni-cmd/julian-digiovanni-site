@@ -115,8 +115,12 @@ round-trip that authored them. Don't reinstate them.
 
 **No chart on the homepage.** An early draft put the GSCPI series there. Julian
 asked for it out: the index was many-authored and he no longer works on it, so
-featuring it as a personal signature would overclaim. The GSCPI paper stays in
-the working-paper list like any other. Don't reinstate it.
+featuring it as a personal signature would overclaim. Don't reinstate it.
+
+**The GSCPI staff report is on Policy Writing, not Research.** It will never be
+published in a journal, so Julian moved it in December 2026. It is still a file in
+`src/content/papers/`, with `section: "staff-report"`, which is what sends an entry
+to that page and keeps the cross-links from the blog posts working.
 
 **Dark mode is token-only.** Every colour is a custom property in
 `src/styles/theme.css`; `base.css` defines none. To drop dark mode, delete the
